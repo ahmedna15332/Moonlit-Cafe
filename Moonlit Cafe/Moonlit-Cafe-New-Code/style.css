@@ -1,0 +1,304 @@
+/* ===== Moonlit Cafe - one stylesheet used by every page ===== */
+
+/* 0. Colour palette - change a colour here and it changes on every page */
+:root {
+    --navy: #1b2a41;        /* main dark colour (header, footer, buttons) */
+    --gold: #d4af6a;        /* light gold accent (lines, hover effects) */
+    --gold-dark: #8a6d2b;   /* darker gold for readable text on white */
+    --cream: #f6f3ec;       /* soft page background */
+    --text: #2d3340;        /* normal text colour */
+    --muted: #5a6272;       /* grey text for sub-headings */
+    --white: #ffffff;
+}
+
+/* 1. Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Page body */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background-color: var(--cream);
+}
+
+/* 3. Navigation bar */
+header {
+    background-color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding: 10px 20px;
+    position: sticky;           /* header stays visible while scrolling */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav img {
+    height: 55px;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nav li {
+    margin-left: 20px;
+}
+
+.nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 17px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+/* 4. Main content area */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(27, 42, 65, 0.15);
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+/* small gold line under every main heading */
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--gold);
+    margin: 10px auto 0 auto;
+}
+
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    color: var(--gold-dark);
+    margin: 20px 0 10px 0;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* centred grey line used under headings */
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* 5. Images */
+img {
+    max-width: 100%;
+}
+
+.hero {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.center-img {
+    display: block;
+    margin: 15px auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 6. Menu and event cards */
+.card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.card {
+    width: 260px;
+    text-align: center;
+    background-color: var(--cream);
+    padding: 12px;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* card lifts up a little when the mouse is over it */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(27, 42, 65, 0.25);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    border: 2px solid var(--gold);
+}
+
+.card h2 {
+    margin: 12px 0 0 0;
+    font-size: 1.3rem;
+}
+
+/* 7. Lists (positions, social links) */
+.simple {
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+
+.simple li {
+    margin-bottom: 6px;
+}
+
+.social {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.social a {
+    margin: 0 10px;
+    color: var(--gold-dark);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.social a:hover {
+    text-decoration: underline;
+}
+
+/* 8. Contact page */
+.contact-box {
+    background-color: var(--cream);
+    border: 1px solid #ddd5c5;
+    border-left: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+}
+
+.contact-box a {
+    color: var(--gold-dark);
+    font-weight: bold;
+}
+
+iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 9. Buttons (home and booking pages) */
+.button {
+    display: block;
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: var(--gold-dark);
+}
+
+/* row of buttons on the home page */
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.cta-row .button {
+    display: inline-block;
+    margin: 0;
+    padding: 12px 28px;
+}
+
+/* 10. Footer */
+footer {
+    text-align: center;
+    padding: 20px 15px;
+    background-color: var(--navy);
+    border-top: 3px solid var(--gold);
+    color: var(--white);
+}
+
+footer p {
+    margin-bottom: 4px;
+}
+
+.footer-note {
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+/* 11. Small screens (phones) */
+@media (max-width: 960px) {
+    main {
+        margin: 20px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav {
+        justify-content: center;
+    }
+
+    .nav ul {
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    .nav li {
+        margin: 4px 10px;
+    }
+
+    main {
+        padding: 18px;
+    }
+}
